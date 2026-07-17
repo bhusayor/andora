@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-white text-navy font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-amber text-white;
+  }
+
+  /* Accessible, visible focus states */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 3px solid theme("colors.amber.DEFAULT");
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1, h2, h3 {
+    /* Merriweather is a sturdy serif — heavier weight, tighter leading read best */
+    @apply font-display font-bold leading-[1.12] tracking-[-0.005em];
+  }
+  h1 { @apply font-black; }
+
+  /* Amber keyword accent inside headings (used as <em>) — style set per use */
+  h1 em, h2 em, h3 em {
+    @apply text-amber;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* ---------- Typographic helpers ---------- */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-[0.2em] text-amber;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply inline-block h-px w-7 bg-current;
+  }
+  .eyebrow.justify-center::before { @apply w-5; }
+
+  .lead {
+    @apply text-lg leading-relaxed text-navy-70;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-orange px-7 py-3.5
+           text-[0.95rem] font-semibold text-white shadow-[0_8px_24px_rgba(249,115,22,0.34)]
+           transition-all duration-300 ease-smooth
+           hover:-translate-y-0.5 hover:bg-orange-dark hover:shadow-[0_16px_34px_rgba(249,115,22,0.44)];
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-navy/20 px-7 py-3.5
+           text-[0.95rem] font-semibold text-navy transition-all duration-300 ease-smooth
+           hover:-translate-y-0.5 hover:border-navy;
+  }
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-cream/35 px-7 py-3.5
+           text-[0.95rem] font-semibold text-cream transition-all duration-300 ease-smooth
+           hover:-translate-y-0.5 hover:border-cream;
+  }
+
+  /* ---------- Nav link underline draw (orange) ---------- */
+  .nav-link {
+    @apply relative py-1 text-[0.95rem] font-medium text-navy-70 transition-colors hover:text-orange
+           after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-right
+           after:scale-x-0 after:bg-orange after:transition-transform after:duration-300 after:ease-smooth
+           hover:after:origin-left hover:after:scale-x-100;
+  }
+
+  .footer-link {
+    @apply text-cream/70 transition-all duration-300 hover:text-orange hover:pl-1;
+  }
+
+  /* ---------- Section heading block ---------- */
+  .section-head {
+    @apply mx-auto max-w-2xl;
+  }
+
+  /* ---------- Editorial helpers ---------- */
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-cream-deep bg-white px-4 py-2
+           text-sm font-medium text-navy-70 transition-colors;
+  }
+  .chip-solid {
+    @apply inline-flex items-center gap-2 rounded-full bg-navy px-4 py-2 text-sm font-medium text-cream;
+  }
+
+  /* Floating white data card used over/next to imagery */
+  .data-card {
+    @apply rounded-2xl border border-cream-deep bg-white/95 p-4 shadow-float backdrop-blur-sm;
+  }
+
+  /* Rounded hero/image frame */
+  .frame {
+    @apply overflow-hidden rounded-[28px] shadow-float;
+  }
+}
+
+/* ---------- Rise-in (used for scrollytelling number/title swaps) ---------- */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise { animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise { animation: none; }
+}
+
+/* ---------- Page-load sequence (bg → logo → nav → cta) ---------- */
+.anim-seq {
+  opacity: 0;
+  transform: translateY(-8px);
+  animation: seqIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(0.15s + var(--seq, 0) * 0.12s);
+}
+@keyframes seqIn {
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-seq { opacity: 1; transform: none; animation: none; }
+}
